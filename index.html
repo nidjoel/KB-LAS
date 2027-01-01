@@ -164,6 +164,10 @@ function efek(k){const f=FX[k];if(!f||document.body.classList.contains('hemat'))
   x.animate(K,{duration:g==='lintas'||g==='naik'?2800:3800,delay:g==='lintas'||g==='naik'?Math.random()*1100:0,fill:'both'})}
  clearTimeout(efek.t);efek.t=setTimeout(()=>F.textContent='',4200)}
 function tunggu(){jeda=Date.now()+5000;const s=$('apung').style;s.opacity=.35;clearTimeout(tunggu.t);tunggu.t=setTimeout(()=>s.opacity=1,5000)}
+function status(){const h=d.main.find(x=>x.id==='hadir')||{};document.querySelectorAll('.hadir').forEach(e=>{const v=h[e.dataset.u],on=!!v?.on&&Date.now()-v.t<360000;e.textContent=on?'● Online':'○ Offline';e.style.color=on?'#1d8a4a':'var(--mut)'})}
+const lapor=on=>jalan&&setDoc(doc(db,'main','hadir'),{[user.uid]:{on,t:Date.now()}},{merge:true}).catch(gagal);
+setInterval(()=>{if(!document.hidden)lapor(true);},300000);setInterval(status,60000);
+addEventListener('pagehide',()=>lapor(false));addEventListener('pageshow',()=>{if(!document.hidden)lapor(true)});
 function apung(){const B=$('apung');B.hidden=!FX[me?.avatar];B.textContent='';if(!B.hidden)B.append(gambar(me.avatar))}
 const taruh=(x,y)=>{const s=$('apung').style;s.left=Math.max(4,Math.min(innerWidth-60,x))+'px';s.top=Math.max(70,Math.min(innerHeight-130,y))+'px';s.right=s.bottom='auto'};
 try{const p=JSON.parse(localStorage.getItem('apung'));if(p)taruh(...p)}catch(e){}
@@ -212,7 +216,7 @@ function draw(){
  game();
  ['org','adm','fam'].forEach(i=>$(i).textContent='');
  const baris=(p,a,n,k)=>{const r=el('div','','row'),t=el('span'),x=el('span');x.append(el('strong',n),el('br'),el('small',k));t.append(a,x);t.style.display='flex';t.style.alignItems='center';r.append(t);p.append(r);return r};
- orang().forEach(o=>{if(!o.r){const a=d.akses.find(a=>a.id===o.id);baris($('org'),av(o.id),o.n,a.nama)}});
+ orang().forEach(o=>{if(!o.r){const a=d.akses.find(a=>a.id===o.id);const h=el('small','','hadir');h.dataset.u=o.id;baris($('org'),av(o.id),o.n,a.nama).append(h)}});status();
  d.geng.filter(o=>o.r).forEach(o=>{baris($('org'),av(o.id),o.n,o.r+' dari '+nm(o.m));
   if(o.m===user.uid||me.admin)baris($('fam'),av(o.by),o.n,o.r+' dari '+nm(o.m)).append(btn('Sunting',()=>{ge=o;$('gn').value=o.n;$('gh').textContent='Sunting '+o.n;$('gk').style.display='none';$('gn').focus()}),btn('Hapus',()=>del('geng',o.id)))});
  $('fam').hidden=!$('fam').children.length;$('adm').hidden=!me.admin;
@@ -316,10 +320,10 @@ let ketuk=0,jalanTap=false;$('tap').onclick=()=>{const b=$('tap');if(jalanTap){b
  setTimeout(()=>{b.disabled=true;const n=ketuk,l=d.skor.find(x=>x.id===user.uid);if(n>(l?.n||0))put('skor',user.uid,{n});b.textContent='Skor '+n+'. Main lagi';setTimeout(()=>{b.disabled=false;jalanTap=false},1500)},10000)};
 $('gs').onclick=()=>{if(!val('gn'))return;if(ge){const {id,...v}=ge;put('geng',id,{...v,n:val('gn')});ge=null}else put('geng',newId(),{n:val('gn'),r:val('gr'),m:user.uid});
  clear('gn');$('gh').textContent='Tambah anggota keluarga';$('gk').style.display=''};
-function dengar(){jalan=true;let akhir;
+function dengar(){jalan=true;lapor(true);let akhir;
  onSnapshot(doc(db,'main','efek'),x=>{const v=x.data()||{};if(akhir!==undefined&&v.n!==akhir&&Math.abs(Date.now()-v.t)<60000){efek(v.k);tunggu()}akhir=v.n||''},gagal);onSnapshot(doc(db,'peran',user.uid),x=>{peran=x.data()||null;draw()},gagal);
  Object.keys(d).forEach(c=>onSnapshot(collection(db,c),q=>{d[c]=q.docs.map(x=>({...x.data(),id:x.id}));
-  if(c==='main'&&q.docChanges().length&&q.docChanges().every(x=>x.doc.id==='efek'))return;
+  if(c==='main'&&q.docChanges().length&&q.docChanges().every(x=>x.doc.id==='efek'||x.doc.id==='hadir'))return status();
   if(c==='sekolah')suara();
   draw()},gagal));
 }
@@ -335,7 +339,7 @@ $('fs').onclick=async()=>{if(!val('f1')||!val('f2')||!val('f3'))return pesan('Le
  if(!me)Object.assign(v,{setuju:false,admin:false,izin:{kas:false,agenda:false,iuran:false}});
  await put('akses',user.uid,v);document.body.classList.remove('isi');scrollTo(0,0)};
 $('masuk').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('status').textContent='Gagal masuk: '+e.code);
-$('keluar').onclick=()=>signOut(auth).then(()=>location.reload());
+$('keluar').onclick=async()=>{await Promise.race([lapor(false),new Promise(k=>setTimeout(k,1500))]);await signOut(auth);location.reload()};
 onAuthStateChanged(auth,u=>{user=u;if(!u)return;$('akun').hidden=false;$('email').textContent=u.email;$('masuk').hidden=true;
  onSnapshot(doc(db,'akses',u.uid),a=>{if(!a.exists()&&a.metadata.fromCache)return;me=a.exists()?a.data():null;
   $('akun').textContent='';$('akun').append(av(u.uid));apung();
@@ -347,5 +351,5 @@ onAuthStateChanged(auth,u=>{user=u;if(!u)return;$('akun').hidden=false;$('email'
 function page(){const all=[...document.querySelectorAll('[data-p]')],h=location.hash.slice(1),cur=all.some(e=>e.dataset.p===h)?h:'beranda';
  document.body.dataset.hal=cur;all.forEach(e=>e.classList.toggle('on',e.dataset.p===cur));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur));scrollTo(0,0)}
 addEventListener('hashchange',page);page();
-let tidur;document.addEventListener('visibilitychange',()=>{clearTimeout(tidur);if(document.hidden)tidur=setTimeout(()=>disableNetwork(db),120000);else enableNetwork(db)});
+let tidur;document.addEventListener('visibilitychange',()=>{clearTimeout(tidur);if(document.hidden){lapor(false);tidur=setTimeout(()=>disableNetwork(db),120000)}else enableNetwork(db).then(()=>lapor(true))});
 </script></body></html>
