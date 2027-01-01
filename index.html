@@ -66,6 +66,8 @@ nav{justify-content:space-around}nav a{padding:7px 10px}nav svg{display:block;wi
 #apung{position:fixed;right:12px;bottom:90px;z-index:13;width:56px;height:56px;padding:0;border-radius:50%;background:none;touch-action:none;box-shadow:0 4px 14px #0005}
 #apung .av{width:56px;height:56px;margin:0;pointer-events:none}#apung[hidden],body:not(.siap) #apung,body.isi #apung{display:none}
 #fx{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}#fx *{position:absolute}
+.menug{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;padding:18px}.menug span{font-size:2.6rem}body.game #apung,body.game #fx{display:none}
+#cv{width:100%;max-width:360px;display:block;margin:auto;border-radius:10px;touch-action:none;user-select:none}
 </style></head><body><header><a href="#beranda" class="logo" aria-label="KB/LAS, ke beranda"><span class="k">K</span><span class="b">B</span>/<span class="l">L</span><span class="am">A</span><span class="sm">S</span></a><p class="desk"><span class="k">Kreatif</span>, <span class="b">Briliant</span>, <span class="l">LOL</span>, <span class="am">Amazing</span> and <span class="sm">Smart</span></p><button id="akun" aria-label="Akun saya" hidden></button><div id="menu" hidden><small>Masuk dengan</small><div id="email"></div><button id="profil">Edit akun</button><label>Tema <select id="tm"><option value="standar">Standar</option><option value="gelap">Gelap</option><option value="hemat">Hemat data</option></select></label><a id="keatur" href="#atur">Keluarga dan anggota</a><button id="keluar">Keluar</button></div></header><div id="hias" aria-hidden="true"></div><main><div class="card" id="gerbang"><h2>Khusus anggota</h2><p id="status">Masuk dengan akun Google.</p><button class="pri" id="masuk">Masuk dengan Google</button></div>
 <div class="card" id="form"><h2>Data diri</h2>
 <div id="pratinjau"></div><div id="pick" role="group" aria-label="Pilih foto akun"></div><input type="hidden" id="f5">
@@ -102,11 +104,20 @@ nav{justify-content:space-around}nav a{padding:7px 10px}nav svg{display:block;wi
 
 <div data-p="kenangan"><h1>Kenangan</h1>
 <div class="card"><div class="row"><input id="st" type="date" aria-label="Tanggal kenangan"><select id="sk" aria-label="Jenis"></select></div><div class="row"><input id="sj" placeholder="Judul atau tempat" aria-label="Judul"></div><textarea id="sx" rows="4" placeholder="Ceritanya..." aria-label="Cerita"></textarea><div class="row"><input id="sf" type="url" placeholder="Link Google Drive" aria-label="Link Drive"><button class="pri" id="ss">Simpan</button></div></div><div id="ls"></div></div>
-<div data-p="main"><h1>Permainan</h1>
-<div class="card"><h2>🎲 Ular Tangga</h2><p id="uinfo"></p><button id="ug">Gabung</button> <button class="pri" id="ud">Lempar dadu</button> <button id="ur">Ronde baru</button><div id="papan"></div></div>
-<div class="card"><h2>🐺 Werewolf</h2><p id="winfo"></p><p id="wperan" class="big"></p><div id="wlist"></div><p><a id="wa" target="_blank" rel="noopener">Bagikan status ke WhatsApp</a></p><details><summary>Jadi moderator ronde baru</summary><div id="wp2"></div><button id="wmulai" class="pri">Bagikan peran</button></details><button id="wfase">Ganti siang/malam</button></div>
-<div class="card"><h2>⚡ Ketuk Cepat (10 detik)</h2><button class="pri" id="tap" style="width:100%;padding:24px">Mulai</button><h2>Klasemen</h2><div id="klas"></div></div></div>
-<div data-p="geng"><h1>Geng</h1><div class="card" id="org"></div></div>
+<div data-p="main"><h1>Permainan</h1><a class="card menug" href="#g-terbang"><span>🐤</span><strong>Terbang Geng</strong><small>Sendirian, kejar rekor</small></a><a class="card menug" href="#g-ular"><span>🎲</span><strong>Ular Tangga</strong><small>Bergiliran</small></a><a class="card menug" href="#g-wolf"><span>🐺</span><strong>Werewolf</strong><small>Ramai-ramai</small></a><a class="card menug" href="#g-ketuk"><span>⚡</span><strong>Ketuk Cepat</strong><small>10 detik</small></a></div>
+<div data-p="g-terbang"><p><a href="#main">‹ Semua game</a></p><h1>Terbang Geng</h1>
+<div class="card"><canvas id="cv" width="320" height="440" aria-label="Game terbang, ketuk untuk terbang"></canvas></div>
+<div class="card"><h2>Statistik</h2><div id="st-terbang"></div><h2>Riwayat</h2><div id="rw-terbang"></div></div></div>
+<div data-p="g-ular"><p><a href="#main">‹ Semua game</a></p><h1>Ular Tangga</h1>
+<div class="card"><h2>🎲 Ular Tangga</h2><p id="uinfo"></p><button id="ug">Gabung</button> <button class="pri" id="ud">Lempar dadu</button> <button id="ur">Ronde baru</button><div id="papan"></div></div><div class="card"><h2>Statistik</h2><div id="st-ular"></div><h2>Riwayat</h2><div id="rw-ular"></div></div></div>
+<div data-p="g-wolf"><p><a href="#main">‹ Semua game</a></p><h1>Werewolf</h1>
+<div class="card"><h2>🐺 Werewolf</h2><p id="winfo"></p><p id="wperan" class="big"></p><div id="wlist"></div><p><a id="wa" target="_blank" rel="noopener">Bagikan status ke WhatsApp</a></p><details><summary>Jadi moderator ronde baru</summary><div id="wp2"></div><button id="wmulai" class="pri">Bagikan peran</button></details><button id="wfase">Ganti siang/malam</button></div><div class="card"><h2>Statistik</h2><div id="st-wolf"></div><h2>Riwayat</h2><div id="rw-wolf"></div></div></div>
+<div data-p="g-ketuk"><p><a href="#main">‹ Semua game</a></p><h1>Ketuk Cepat</h1>
+<div class="card"><h2>⚡ Ketuk Cepat (10 detik)</h2><button class="pri" id="tap" style="width:100%;padding:24px">Mulai</button><h2>Klasemen</h2><div id="klas"></div></div><div class="card"><h2>Statistik</h2><div id="st-ketuk"></div><h2>Riwayat</h2><div id="rw-ketuk"></div></div></div>
+<div data-p="geng"><h1>Geng</h1><div class="card" id="org"></div>
+<div class="card" id="wak" hidden><h2>Pesan WA default</h2><small>Kata dalam kurung kurawal terisi otomatis: {nama} {tipe} {deskripsi} {poin} {progres} {mulai} {selesai} {peserta} {target} {iuran} {terkumpul} {terpakai} {status}</small>
+<label>Rencana (belum berjalan)<textarea id="war" rows="9"></textarea></label><label>Hasil (sudah berjalan)<textarea id="wah" rows="9"></textarea></label>
+<button id="was">Simpan pesan</button> <button id="wad">Kembali ke awal</button></div></div>
 <div data-p="atur"><h1>Keluarga dan anggota</h1><div class="card" id="adm"></div><div class="card" id="fam"></div>
 <div class="card"><h2 id="gh">Tambah anggota keluarga</h2><div class="row"><input id="gn" placeholder="Nama, boleh pakai emoticon 😎" aria-label="Nama dan emoticon"></div>
 <div class="row" id="gk"><select id="gr" aria-label="Peran"><option>Istri</option><option>Anak</option></select><select id="gm" aria-label="Keluarga dari"></select></div><button class="pri" id="gs">Simpan</button></div></div>
@@ -152,7 +163,7 @@ const gambar=(k,n='')=>{const e=el('span','','av'),g=AV[k]||['#8a5a9e',`<circle 
  e.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${g[0]}"/>${g[1]}</svg>`;e.title=n;return e};
 // efek tiap foto: [isi partikel, gerak, warna latar]
 const FX={'⚡':['','kilat','#fff'],'❤️':['❤️','naik','#ff4d6d22'],'🎵':['🎵','naik','#c2338a22'],'☕':['☁️','naik','#8a5a3b33'],'🌙':['✨','kelip','#0b1440b0'],'☀️':['🌞','putar','#ffb30044'],'🦈':['🦈','lintas','#0f8f9955'],'🦁':['🦁','goyang','#ffc53d33'],'✈️':['✈️','lintas','#2a93d522'],'⚽':['⚽','jatuh','#2f9e6322']};
-function efek(k){const f=FX[k];if(!f||document.body.classList.contains('hemat'))return;const F=$('fx');F.textContent='';
+function efek(k){const f=FX[k];if(!f||document.body.classList.contains('game')||document.body.classList.contains('hemat'))return;const F=$('fx');F.textContent='';
  const diam=matchMedia('(prefers-reduced-motion:reduce)').matches,[isi,g,bg]=f,L=el('div');L.style.cssText='inset:0;background:'+bg;F.append(L);
  if(!diam)L.animate(g==='kilat'?[0,.9,0,0,.8,0,0,0].map(opacity=>({opacity})):[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:4000,fill:'forwards'});
  else L.style.opacity=g==='kilat'?.3:1;
@@ -225,7 +236,18 @@ function draw(){
   row(c,btn(a.setuju?'Simpan izin':'Setujui',()=>put('akses',a.id,{setuju:true,izin:{kas:cek.kas.checked,agenda:cek.agenda.checked,iuran:cek.iuran.checked}})));
   if(a.id!==user.uid)row(c,btn('Hapus akun',()=>del('akses',a.id)));$('adm').append(c)});
 }
-function daftar(){
+const WA={rencana:'*Rencana project: {nama}* ({tipe})\n{deskripsi}\n\nPoin:\n{poin}\n\nMulai: {mulai}\nSampai: {selesai}\nPeserta: {peserta}\nTarget: {target}\nIuran per orang per bulan: {iuran}',
+ hasil:'*Hasil project: {nama}* ({tipe})\nStatus: {status}\n{deskripsi}\n\nProgres {progres}:\n{poin}\n\nTerkumpul: {terkumpul} dari {target}\nTerpakai: {terpakai}'};
+const teksWa=()=>({...WA,...d.main.find(x=>x.id==='wa')});
+let waUbah=false;
+$('war').oninput=$('wah').oninput=()=>waUbah=true;
+$('was').onclick=()=>{waUbah=false;put('main','wa',{rencana:$('war').value,hasil:$('wah').value});alert('Pesan WA disimpan.')};
+$('wad').onclick=()=>{$('war').value=WA.rencana;$('wah').value=WA.hasil;waUbah=true};
+function tombolWa(q){const jalanP=q.selesai||q.mulai<=hari(),P=q.poin||[],kas=d.kas.filter(x=>posT(x)===q.untuk),n=q.peserta.length;
+ const isi={nama:q.untuk,tipe:q.tipe||'Lainnya',deskripsi:q.des||'-',poin:P.map(x=>(jalanP?(x.s?'✅ ':'⬜ '):'• ')+x.t).join('\n')||'-',progres:P.filter(x=>x.s).length+'/'+P.length,mulai:q.mulai,selesai:akhirR(q),peserta:q.peserta.map(nm).join(', ')||'-',target:q.target?rup(q.target):'-',iuran:q.target&&n?rup(Math.ceil(q.target/q.bulan/n)):'-',terkumpul:rup(jml(kas.filter(x=>x.j>0))),terpakai:rup(Math.abs(jml(kas.filter(x=>x.j<0)))),status:q.selesai?'Selesai':'Sedang berjalan'};
+ const a=el('a',jalanP?'Kirim WA hasil':'Kirim WA rencana','tag');a.style.cssText='background:#1d8a4a;font-size:.9rem;padding:6px 14px;margin-top:6px;text-decoration:none';a.target='_blank';a.rel='noopener';
+ a.href='https://wa.me/?text='+encodeURIComponent(teksWa()[jalanP?'hasil':'rencana'].replace(/\{(\w+)\}/g,(m,k)=>isi[k]??m));return a}
+function daftar(){ $('wak').hidden=!boleh('iuran');if(!waUbah){const t=teksWa();$('war').value=t.rencana;$('wah').value=t.hasil}
  const L=$('lren');L.textContent='';
  [['Akan dibuat',false],['Selesai dibuat',true]].forEach(([judul,s])=>{const a=d.rencana.filter(r=>!!r.selesai===s).sort((p,q)=>p.mulai.localeCompare(q.mulai));
   L.append(el('h2',judul+' ('+a.length+')','card'));
@@ -233,7 +255,7 @@ function daftar(){
    c.append(el('h2',(kunci?'🔒 ':'')+r.untuk),el('small',r.mulai+' s.d. '+z));if(r.des){const p=el('p',r.des);p.style.whiteSpace='pre-wrap';c.append(p)}
    const P=r.poin||[];if(P.length){c.append(el('strong','Poin '+P.filter(x=>x.s).length+'/'+P.length));P.forEach((x,i)=>{const l=el('label','','poin'),b=el('input');b.type='checkbox';b.checked=x.s;b.disabled=!bisa;b.onchange=()=>ubah({poin:P.map((y,j)=>j===i?{...y,s:b.checked}:y)});l.append(b,' '+x.t);c.append(l)})}
    const p=el('div');r.peserta.forEach(x=>p.append(av(x),el('span',nm(x)+' ')));c.append(p);
-   if(r.target)c.append(el('div','Target '+rup(r.target)+(r.peserta.length?', sekitar '+rup(Math.ceil(r.target/r.bulan/r.peserta.length))+' per orang per bulan':'')));jejak(c,r.by);
+   if(r.target)c.append(el('div','Target '+rup(r.target)+(r.peserta.length?', sekitar '+rup(Math.ceil(r.target/r.bulan/r.peserta.length))+' per orang per bulan':'')));c.append(tombolWa(r));jejak(c,r.by);
    if(bisa)row(c,btn(s?'Buka lagi':'Tandai selesai',()=>ubah({selesai:!s})),...(kunci?[]:[btn('Sunting',()=>{er=r.id;$('rform').hidden=false;$('iu').value=r.untuk;$('itp').value=r.tipe||'Lainnya';$('ides').value=r.des||'';$('ipo').value=P.map(x=>x.t).join('\n');$('im').value=r.mulai;$('ib').value=r.bulan;$('it').value=r.target||'';$('ip').querySelectorAll('input').forEach(i=>i.checked=r.peserta.includes(i.value));$('rform').scrollIntoView()}),btn('Hapus',()=>del('rencana',r.id))]));
    tandai(c,r.tipe||'Lainnya');L.append(c)})});
 }
@@ -255,6 +277,24 @@ function setTema(v){['gelap','hemat'].forEach(n=>document.body.classList.toggle(
 const W2=['#c0267a','#1565c0','#1b7f45','#b45309','#7b3fb5'];
 const TL={4:14,9:31,21:42,28:84,40:59,51:67,63:81,71:91,17:7,54:34,62:19,87:24,93:73,95:75,99:78};
 const doku=id=>d.main.find(x=>x.id===id);
+// satu dokumen per game: l = riwayat 15 terakhir, s = statistik per anggota
+function catat(g,teks,nilai={}){const o=doku('g_'+g)||{},s={...o.s};Object.entries(nilai).forEach(([u,v])=>{const a=s[u]||{m:0,b:0};s[u]={m:a.m+1,b:g==='ular'||g==='wolf'?a.b+v:Math.max(a.b,v)}});
+ put('main','g_'+g,{l:[{teks,t:Date.now()},...(o.l||[])].slice(0,15),s})}
+function riwayat(){[['terbang','rekor'],['ular','menang'],['wolf','jadi moderator'],['ketuk','rekor']].forEach(([g,label])=>{const o=doku('g_'+g)||{},S=$('st-'+g),R=$('rw-'+g);S.textContent='';R.textContent='';
+ Object.entries(o.s||{}).sort((a,b)=>b[1].b-a[1].b||b[1].m-a[1].m).forEach(([u,v],i)=>{const q=el('div','','row'),t=el('span',(i+1)+'. '+nm(u)+' ');t.append(av(u));q.append(t,el('strong',v.m+'× main · '+label+' '+v.b));S.append(q)});
+ (o.l||[]).forEach(x=>{const q=el('div','','row');q.append(el('span',x.teks),el('small',new Date(x.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));R.append(q)});
+ if(!o.l){S.append(el('small','Belum ada.'));R.append(el('small','Belum ada permainan.'))}})}
+let raf,G;const cv=$('cv'),X=cv.getContext('2d');
+function siapkan(){cancelAnimationFrame(raf);G={y:220,v:0,p:[],skor:0,jalan:false,mati:0,t:0,j:0};gambarGame()}
+function gambarGame(){X.fillStyle='#8fd3f4';X.fillRect(0,0,320,440);X.fillStyle='#2f9e63';G.p.forEach(q=>{X.fillRect(q.x,0,52,q.a);X.fillRect(q.x,q.a+135,52,440)});
+ X.textAlign='center';X.textBaseline='middle';X.font='32px sans-serif';X.fillStyle='#000';X.fillText(me?.avatar||'🐤',70,G.y);
+ X.font='bold 30px sans-serif';X.fillStyle='#123';X.fillText(G.skor,160,40);if(!G.jalan){X.font='bold 18px sans-serif';X.fillText(G.mati?'Jatuh! Ketuk untuk ulang':'Ketuk untuk terbang',160,300)}}
+function langkah(now){const dt=Math.min(.033,(now-G.t)/1000||0);G.t=now;G.v+=1100*dt;G.y+=G.v*dt;G.j-=dt;
+ if(G.j<=0){G.j=1.6;G.p.push({x:320,a:40+Math.random()*225})}
+ let tabrak=G.y>428||G.y<8;G.p.forEach(q=>{q.x-=130*dt;if(q.x<84&&q.x+52>56&&(G.y-12<q.a||G.y+12>q.a+135))tabrak=true;if(!q.lewat&&q.x+52<56){q.lewat=true;G.skor++}});
+ G.p=G.p.filter(q=>q.x>-60);if(tabrak){G.jalan=false;G.mati=Date.now();gambarGame();catat('terbang',nm(user.uid)+' skor '+G.skor,{[user.uid]:G.skor});return}
+ gambarGame();raf=requestAnimationFrame(langkah)}
+cv.onpointerdown=e=>{e.preventDefault();if(!G.jalan){if(Date.now()-G.mati<800)return;siapkan();G.jalan=true;G.v=-330;G.t=performance.now();raf=requestAnimationFrame(langkah)}else G.v=-330};
 function game(){
  const u=doku('ular')||{p:[],pos:{},g:0,log:''},giliran=u.p[u.g%Math.max(1,u.p.length)];
  $('uinfo').textContent=(u.log||'Gabung dulu, lalu lempar bergantian.')+(giliran&&!u.menang?' Giliran: '+nm(giliran):'');
@@ -265,6 +305,7 @@ function game(){
  $('wlist').textContent='';w?.p.forEach(x=>{const mati=w.mati.includes(x),r=el('div','','row'),t=el('span',nm(x)+(mati?' (gugur)':''));t.prepend(av(x));r.append(t);if(w.host===user.uid)r.append(btn(mati?'Hidupkan':'Gugur',()=>put('main','wolf',{...tanpaId(w),mati:mati?w.mati.filter(y=>y!==x):[...w.mati,x]})));$('wlist').append(r)});
  $('wa').href='https://wa.me/?text='+encodeURIComponent('Werewolf KB/LAS: '+(w?w.fase+'. Gugur: '+(w.mati.map(nm).join(', ')||'belum ada'):'ayo mulai!')+' '+location.origin+'/#main');
  const W=$('wp2'),cek=[...W.querySelectorAll(':checked')].map(x=>x.value);W.textContent='';orang().filter(o=>!o.r&&o.id!==user.uid).forEach(o=>{const l=el('label','','cek'),i=el('input');i.type='checkbox';i.value=o.id;i.checked=cek.includes(o.id);l.append(i,' '+o.n);W.append(l)});
+ riwayat();
  $('klas').textContent='';[...d.skor].sort((a,b)=>b.n-a.n).forEach((x,i)=>{const r=el('div','','row'),t=el('span',(i+1)+'. '+nm(x.id));t.append(' ',av(x.id));r.append(t,el('strong',x.n+' ketukan'));$('klas').append(r)});
 }
 const tanpaId=({id,by,...v})=>v;
@@ -310,14 +351,16 @@ try{setTema(localStorage.getItem('tema')||'standar')}catch(e){}
 $('ug').onclick=()=>{const u=doku('ular')||{p:[],pos:{},g:0,log:''};put('main','ular',{...tanpaId(u),p:[...u.p,user.uid]})};
 $('ur').onclick=()=>put('main','ular',{p:[user.uid],pos:{},g:0,log:'Ronde baru. Ayo gabung.'});
 $('ud').onclick=()=>{const u=doku('ular'),x=1+Math.floor(Math.random()*6);let n=Math.min(100,(u.pos[user.uid]||1)+x);n=TL[n]||n;
- put('main','ular',{...tanpaId(u),pos:{...u.pos,[user.uid]:n},g:(u.g+1)%u.p.length,menang:n===100,log:nm(user.uid)+' dapat '+x+', ke kotak '+n+(n===100?'. Menang!':'.')})};
+ put('main','ular',{...tanpaId(u),pos:{...u.pos,[user.uid]:n},g:(u.g+1)%u.p.length,menang:n===100,log:nm(user.uid)+' dapat '+x+', ke kotak '+n+(n===100?'. Menang!':'.')});
+ if(n===100)catat('ular',nm(user.uid)+' menang',Object.fromEntries(u.p.map(i=>[i,i===user.uid?1:0])));};
 $('wmulai').onclick=async()=>{const p=[...$('wp2').querySelectorAll(':checked')].map(x=>x.value);if(p.length<4)return pesan('Werewolf butuh minimal 4 pemain selain moderator.');
  const acak=[...p].sort(()=>Math.random()-.5),j=Math.max(1,Math.floor(p.length/3)),r=i=>i<j?'Werewolf':i===j?'Penerawang':'Warga',ronde=newId();
  await put('main','wolf',{host:user.uid,p,mati:[],fase:'Malam',ronde});
+ catat('wolf',nm(user.uid)+' memandu '+p.length+' pemain',{[user.uid]:1});
  acak.forEach((x,i)=>put('peran',x,{r:r(i),ronde}));put('peran',user.uid,{ronde,r:'Moderator. '+acak.map((x,i)=>nm(x)+': '+r(i)).join(', ')})};
 $('wfase').onclick=()=>{const w=doku('wolf');put('main','wolf',{...tanpaId(w),fase:w.fase==='Malam'?'Siang':'Malam'})};
 let ketuk=0,jalanTap=false;$('tap').onclick=()=>{const b=$('tap');if(jalanTap){b.textContent=++ketuk+' ketukan';return}jalanTap=true;ketuk=0;b.textContent='Ketuk!';
- setTimeout(()=>{b.disabled=true;const n=ketuk,l=d.skor.find(x=>x.id===user.uid);if(n>(l?.n||0))put('skor',user.uid,{n});b.textContent='Skor '+n+'. Main lagi';setTimeout(()=>{b.disabled=false;jalanTap=false},1500)},10000)};
+ setTimeout(()=>{b.disabled=true;const n=ketuk,l=d.skor.find(x=>x.id===user.uid);if(n>(l?.n||0))put('skor',user.uid,{n});catat('ketuk',nm(user.uid)+' '+n+' ketukan',{[user.uid]:n});b.textContent='Skor '+n+'. Main lagi';setTimeout(()=>{b.disabled=false;jalanTap=false},1500)},10000)};
 $('gs').onclick=()=>{if(!val('gn'))return;if(ge){const {id,...v}=ge;put('geng',id,{...v,n:val('gn')});ge=null}else put('geng',newId(),{n:val('gn'),r:val('gr'),m:user.uid});
  clear('gn');$('gh').textContent='Tambah anggota keluarga';$('gk').style.display=''};
 function dengar(){jalan=true;lapor(true);let akhir;
@@ -349,7 +392,7 @@ onAuthStateChanged(auth,u=>{user=u;if(!u)return;$('akun').hidden=false;$('email'
   if(!me.setuju){$('status').textContent='Data terkirim. Menunggu persetujuan admin.';return}
   if(!jalan)dengar();else draw()},gagal)});
 function page(){const all=[...document.querySelectorAll('[data-p]')],h=location.hash.slice(1),cur=all.some(e=>e.dataset.p===h)?h:'beranda';
- document.body.dataset.hal=cur;all.forEach(e=>e.classList.toggle('on',e.dataset.p===cur));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur));scrollTo(0,0)}
+ document.body.dataset.hal=cur;const gm=cur==='main'||cur.startsWith('g-');document.body.classList.toggle('game',gm);if(gm)$('fx').textContent='';if(cur==='g-terbang')siapkan();else cancelAnimationFrame(raf);all.forEach(e=>e.classList.toggle('on',e.dataset.p===cur));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(gm?'main':cur)));scrollTo(0,0)}
 addEventListener('hashchange',page);page();
 let tidur;document.addEventListener('visibilitychange',()=>{clearTimeout(tidur);if(document.hidden){lapor(false);tidur=setTimeout(()=>disableNetwork(db),120000)}else enableNetwork(db).then(()=>lapor(true))});
 </script></body></html>
