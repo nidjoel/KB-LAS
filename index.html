@@ -117,9 +117,9 @@ nav{justify-content:space-around}nav a{padding:7px 10px}nav svg{display:block;wi
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,collection,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,disableNetwork,enableNetwork,doc,collection,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBKqOfBCNFslWZHAs0vC9HDDzXQ9M1Vv-0",authDomain:"kblas-50c3b.firebaseapp.com",projectId:"kblas-50c3b",storageBucket:"kblas-50c3b.firebasestorage.app",messagingSenderId:"61269443461",appId:"1:61269443461:web:f474488c9b65236633faec"});
-const auth=getAuth(app),db=getFirestore(app);
+const auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 const $=i=>document.getElementById(i),rup=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),pad=n=>String(n).padStart(2,'0');
 const iso=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
 const el=(t,x='',c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
@@ -163,6 +163,7 @@ function efek(k){const f=FX[k];if(!f||document.body.classList.contains('hemat'))
   const K={naik:[{transform:'translateY(60vh)',opacity:0},{opacity:1},{transform:'translateY(-60vh)',opacity:0}],jatuh:[{transform:'translateY(-100vh)'},{transform:`translateY(${90-b}vh) rotate(360deg)`},{transform:`translateY(${70-b}vh) rotate(500deg)`},{transform:`translateY(${90-b}vh) rotate(720deg)`}],lintas:[{transform:'translateX(-110vw)'},{transform:'translateX(110vw)'}],kelip:[{opacity:0},{opacity:1},{opacity:.2},{opacity:1},{opacity:0}],putar:[{transform:'rotate(0) scale(.5)'},{transform:'rotate(360deg) scale(1.4)'}],goyang:[{transform:'scale(.4)'},{transform:'scale(1.5)'},{transform:'scale(1.2)'}],kilat:[{opacity:1},{opacity:0},{opacity:1},{opacity:0}]}[g];
   x.animate(K,{duration:g==='lintas'||g==='naik'?2800:3800,delay:g==='lintas'||g==='naik'?Math.random()*1100:0,fill:'both'})}
  clearTimeout(efek.t);efek.t=setTimeout(()=>F.textContent='',4200)}
+function tunggu(){jeda=Date.now()+5000;const s=$('apung').style;s.opacity=.35;clearTimeout(tunggu.t);tunggu.t=setTimeout(()=>s.opacity=1,5000)}
 function apung(){const B=$('apung');B.hidden=!FX[me?.avatar];B.textContent='';if(!B.hidden)B.append(gambar(me.avatar))}
 const taruh=(x,y)=>{const s=$('apung').style;s.left=Math.max(4,Math.min(innerWidth-60,x))+'px';s.top=Math.max(70,Math.min(innerHeight-130,y))+'px';s.right=s.bottom='auto'};
 try{const p=JSON.parse(localStorage.getItem('apung'));if(p)taruh(...p)}catch(e){}
@@ -171,7 +172,7 @@ A.onpointerdown=e=>{const q=A.getBoundingClientRect();tk={x:e.clientX,y:e.client
 A.onpointermove=e=>{if(!tk)return;const x=e.clientX-tk.x,y=e.clientY-tk.y;if(Math.hypot(x,y)>8)tk.g=true;if(tk.g)taruh(tk.l+x,tk.t+y)};
 A.onpointercancel=()=>tk=null;
 A.onpointerup=()=>{A.geser=!!tk?.g;if(tk?.g){try{localStorage.setItem('apung',JSON.stringify([parseFloat(A.style.left),parseFloat(A.style.top)]))}catch(e){}}tk=null;};
-A.onclick=()=>{if(A.geser||Date.now()<jeda)return;jeda=Date.now()+5000;put('main','efek',{k:me.avatar,n:newId()})};
+A.onclick=()=>{if(A.geser||Date.now()<jeda)return;jeda=Date.now()+5000;put('main','efek',{k:me.avatar,n:newId(),t:Date.now()})};
 function pilih(){const k=$('f5').value,dipakai=d.akses.filter(a=>a.id!==user?.uid).map(a=>a.avatar);$('pratinjau').textContent='';$('pratinjau').append(gambar(k));
  $('pick').textContent='';Object.keys(FX).forEach(x=>{const b=btn('',()=>{$('f5').value=x;pilih()},x===k?'on':'');b.append(gambar(x));b.disabled=x!==k&&dipakai.includes(x);b.setAttribute('aria-label','Foto '+x);b.setAttribute('aria-pressed',x===k);$('pick').append(b)})}
 const av=i=>{if(user&&i===user.uid&&me)return gambar(me.avatar,me.panggilan);const o=orang().find(o=>o.id===i);return o?gambar(o.e,o.n):el('span','','av')};
@@ -316,12 +317,15 @@ let ketuk=0,jalanTap=false;$('tap').onclick=()=>{const b=$('tap');if(jalanTap){b
 $('gs').onclick=()=>{if(!val('gn'))return;if(ge){const {id,...v}=ge;put('geng',id,{...v,n:val('gn')});ge=null}else put('geng',newId(),{n:val('gn'),r:val('gr'),m:user.uid});
  clear('gn');$('gh').textContent='Tambah anggota keluarga';$('gk').style.display=''};
 function dengar(){jalan=true;let akhir;
- onSnapshot(doc(db,'main','efek'),x=>{const v=x.data()||{};if(akhir!==undefined&&v.n!==akhir)efek(v.k);akhir=v.n||''},gagal);onSnapshot(doc(db,'peran',user.uid),x=>{peran=x.data()||null;draw()},gagal);
+ onSnapshot(doc(db,'main','efek'),x=>{const v=x.data()||{};if(akhir!==undefined&&v.n!==akhir&&Math.abs(Date.now()-v.t)<60000){efek(v.k);tunggu()}akhir=v.n||''},gagal);onSnapshot(doc(db,'peran',user.uid),x=>{peran=x.data()||null;draw()},gagal);
  Object.keys(d).forEach(c=>onSnapshot(collection(db,c),q=>{d[c]=q.docs.map(x=>({...x.data(),id:x.id}));
   if(c==='main'&&q.docChanges().length&&q.docChanges().every(x=>x.doc.id==='efek'))return;
-  if(c==='sekolah')q.docs.forEach(x=>{if(!(x.id in nil)){nil[x.id]=[];onSnapshot(collection(db,'sekolah',x.id,'nilai'),k=>{nil[x.id]=k.docs.map(y=>({...y.data(),id:y.id}));draw()},gagal)}if(!(x.id in kom)){kom[x.id]=[];onSnapshot(collection(db,'sekolah',x.id,'komentar'),k=>{kom[x.id]=k.docs.map(y=>({...y.data(),id:y.id}));draw()},gagal)}});
+  if(c==='sekolah')suara();
   draw()},gagal));
 }
+function suara(){if(!jalan||location.hash!=='#kenangan')return;d.sekolah.forEach(x=>{if(!(x.id in nil)){nil[x.id]=[];onSnapshot(collection(db,'sekolah',x.id,'nilai'),k=>{nil[x.id]=k.docs.map(y=>({...y.data(),id:y.id}));draw()},gagal)}if(!(x.id in kom)){kom[x.id]=[];onSnapshot(collection(db,'sekolah',x.id,'komentar'),k=>{kom[x.id]=k.docs.map(y=>({...y.data(),id:y.id}));draw()},gagal)}});
+}
+addEventListener('hashchange',suara);
 function isi(){const x=me||{};$('f1').value=x.nama||'';$('f2').value=x.panggilan||'';$('f3').value=x.lahir||'';if(x.nikah)$('f4').value=x.nikah;$('f5').value=FX[x.avatar]?x.avatar:Object.keys(FX).find(k=>!d.akses.some(a=>a.avatar===k))||'⭐';pilih();
  ['kas','agenda','iuran'].forEach(k=>$('m'+k).checked=!!x.minta?.[k]);$('fb').hidden=!x.nama;document.body.classList.add('isi')}
 $('profil').onclick=()=>{$('menu').hidden=true;isi()};
@@ -343,4 +347,5 @@ onAuthStateChanged(auth,u=>{user=u;if(!u)return;$('akun').hidden=false;$('email'
 function page(){const all=[...document.querySelectorAll('[data-p]')],h=location.hash.slice(1),cur=all.some(e=>e.dataset.p===h)?h:'beranda';
  document.body.dataset.hal=cur;all.forEach(e=>e.classList.toggle('on',e.dataset.p===cur));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur));scrollTo(0,0)}
 addEventListener('hashchange',page);page();
+let tidur;document.addEventListener('visibilitychange',()=>{clearTimeout(tidur);if(document.hidden)tidur=setTimeout(()=>disableNetwork(db),120000);else enableNetwork(db)});
 </script></body></html>
